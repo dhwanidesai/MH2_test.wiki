@@ -29,44 +29,36 @@ We will use systemd from Ubuntu to control Docker behaviour
 `sudo nano /etc/systemd/system/docker.service.d/docker-storage.conf`
 
 ### paste the following lines in the docker-storage.conf file using nano
-`[Service]
-ExecStart=
-ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage folder"
-`
+> [Service]
+> ExecStart=
+> ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage folder"
+
 ## REstart the docker service
-sudo systemctl daemon-reload
-sudo systemctl restart docker
+`sudo systemctl daemon-reload`
+`sudo systemctl restart docker`
 
 ## Check the change in directory by doing the following: It should now point to "/path/to/new/docker_storage folder"  
-docker info|grep -P "Docker Root Dir"
+`docker info|grep -P "Docker Root Dir"`
 
 
-## Tip to run docker without sudo everytime                             ####
+## Tip to run docker without sudo everytime
+### Add a user group docker
+`sudo groupadd docker`
+### Add the current user to this group
+`sudo gpasswd -a $USER docker`
+### Change to the new group; You can also logout and login again
+`newgrp docker`
 
-## Add a user group docker
-sudo groupadd docker
-## Add the current user to this group
-sudo gpasswd -a $USER docker
-## Change to the new group; You can also logout and login again
-newgrp docker
+## Copy data files into the Microbiome Helper container
 
+### Run the Microbiome Helper Docker image
+`docker run -it microbiomehelper:latest`
 
-# Copy data files into the Microbiome Helper container
+### Get the container ID of the container that was run when you ran the image in the above command
+`docker container ls -a`
 
-# Run the Microbiome Helper Docker image
-docker run -it microbiomehelper:latest
-
-# Get the container ID of the container that was run when you rna the image
-# in the above command
-
-docker container ls -a
-
-# Copy the file in 
-docker cp ~/Downloads/mgs_tutorial_Oct2017.zip 2fba20b97125:/home/microbiomeuser
-# Restart the container and re-run the container as root
-# You need to do this once to change the permissions of the files copied into 
-# container
-
-docker restart 2fba20b97125
-
-docker exec --user root -it 2fba20b97125 bash
+### Copy the file in 
+`docker cp ~/Downloads/mgs_tutorial_Oct2017.zip 2fba20b97125:/home/microbiomeuser`
+### Restart the container and re-run the container as root; You need to do this once to change the permissions of the files copied into the container
+`docker restart 2fba20b97125`
+`docker exec --user root -it 2fba20b97125 bash`
