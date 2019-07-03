@@ -39,7 +39,7 @@ ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage fol
 `sudo systemctl daemon-reload`
 `sudo systemctl restart docker`
 
-## Check the change in directory by doing the following: It should now point to "/path/to/new/docker_storage folder"  
+### Check the change in directory by doing the following: It should now point to "/path/to/new/docker_storage folder"  
 `docker info|grep -P "Docker Root Dir"`
 
 
@@ -64,3 +64,7 @@ ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage fol
 ### Restart the container and re-run the container as root; You need to do this once to change the permissions of the files copied into the container
 `docker restart 2fba20b97125`
 `docker exec --user root -it 2fba20b97125 bash`
+
+### Now restart the container without root to start running the workflow commands
+`docker exec -it 2fba20b97125 bash`
+
