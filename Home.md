@@ -7,17 +7,17 @@ Welcome to the MH2_test wiki!
 ### Login to DockerHub
 `docker login --username dockerdkd`
 
-# Check the image built
-docker images
+### Check the image built
+`docker images`
 
-# Tag the built image
-docker tag 635c2e5ce613 dockerdkd/microbiomehelper:latest
+### Tag the built image
+`docker tag 635c2e5ce613 dockerdkd/microbiomehelper:latest`
 
-# Push to DockerHUb
-docker push dockerdkd/microbiomehelper:latest
+### Push to DockerHUb
+`docker push dockerdkd/microbiomehelper:latest`
 
-# Run the Microbiome Helper Docker image
-docker run -it microbiomehelper:latest
+### Run the Microbiome Helper Docker image
+`docker run -it microbiomehelper:latest`
 
 ## Tip to change the docker installation directory (where it stores the  ####
 ## generated image) from the default /                                   ####
