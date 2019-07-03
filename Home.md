@@ -30,11 +30,11 @@ We will use systemd from Ubuntu to control Docker behaviour
 `sudo nano /etc/systemd/system/docker.service.d/docker-storage.conf`
 
 ### paste the following lines in the docker-storage.conf file using nano
-> [Service]
-> ExecStart=
-> ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage folder"
+* [Service]
+* ExecStart=
+* ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage folder"
 
-## REstart the docker service
+### REstart the docker service
 `sudo systemctl daemon-reload`
 `sudo systemctl restart docker`
 
