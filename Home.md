@@ -1,7 +1,8 @@
-Welcome to the MH2_test wiki!
-### From the docker image source directory...
+# Welcome to the MH2_test wiki!
 
-### Build the docker image
+## Running Microbiome Helper from Docker Image
+
+### From the docker image source directory...Build the docker image
 `docker build --tag=microbiomehelper .`
 
 ### Login to DockerHub
