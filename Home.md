@@ -29,7 +29,7 @@ We will use systemd from Ubuntu to control Docker behaviour
 ### Create a config file for controlling Docker; Open a new file in an editor such as nano
 `sudo nano /etc/systemd/system/docker.service.d/docker-storage.conf`
 
-### paste the following lines in the docker-storage.conf file using nano
+### paste the following lines in the docker-storage.conf file using an editor (E.g nano)
 ``` 
 [Service]
 ExecStart=
