@@ -19,22 +19,20 @@ Welcome to the MH2_test wiki!
 ### Run the Microbiome Helper Docker image
 `docker run -it microbiomehelper:latest`
 
-## Tip to change the docker installation directory (where it stores the  ####
-## generated image) from the default /                                   ####
-## We will use systemd from Ubuntu to control Docker behaviour           #### 
+## Tip to change the docker installation directory (where it stores the generated image) from the default /
+We will use systemd from Ubuntu to control Docker behaviour
 
-## Create a docker.service.d folder in /etc/systemd                
-sudo mkdir -p /etc/systemd/system/docker.service.d
+### Create a docker.service.d folder in /etc/systemd                
+`sudo mkdir -p /etc/systemd/system/docker.service.d`
 
-## Create a config file for controlling Docker
-## Open a new file in an editor such as nano
-sudo nano /etc/systemd/system/docker.service.d/docker-storage.conf
+### Create a config file for controlling Docker; Open a new file in an editor such as nano
+`sudo nano /etc/systemd/system/docker.service.d/docker-storage.conf`
 
-## paste the following lines in the docker-storage.conf file using nano
-[Service]
+### paste the following lines in the docker-storage.conf file using nano
+`[Service]
 ExecStart=
 ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage folder"
-
+`
 ## REstart the docker service
 sudo systemctl daemon-reload
 sudo systemctl restart docker
