@@ -66,6 +66,6 @@ ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage fol
 
 `docker exec --user root -it 2fba20b97125 bash`
 
-### Now restart the container without root to start running the workflow commands
-`docker exec -it 2fba20b97125 bash`
+### Now restart the container without root (with the --user microbiomeuser) to start running the workflow commands
+`docker exec --user microbiomeuser -it 2fba20b97125 bash`
 
