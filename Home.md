@@ -63,6 +63,7 @@ ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage fol
 `docker cp ~/Downloads/mgs_tutorial_Oct2017.zip 2fba20b97125:/home/microbiomeuser`
 ### Restart the container and re-run the container as root; You need to do this once to change the permissions of the files copied into the container
 `docker restart 2fba20b97125`
+
 `docker exec --user root -it 2fba20b97125 bash`
 
 ### Now restart the container without root to start running the workflow commands
