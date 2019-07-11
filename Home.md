@@ -75,7 +75,9 @@ Replace <container ID> with your container IDs in the above commands, e.g 29e005
 You can run a docker image with the mount (-v) option to mount a directory from your hard drive in the container. Again, you need to first mount the directory in the container as root, change the ownership of the mounted directory to "microbiomeuser" as in the previous case and then re-run the container with the "--user microbiomeuser" option.
 For example, if you made a folder docker_test_analysis which contains your fastq files, you could mount it first as root, change the ownership of the folder inside the container, the exit the container, restart it and re-run it again as with the "--user microbiomeuser" option as follows:
 
-`docker run --user root -it -v $PWD/docker_test_analysis:/home/microbiomeuser/docker_test_analysis dockerdkd/microbiomehelper:latest bash`
+`docker run --user root -it -v \
+$PWD/docker_test_analysis:/home/microbiomeuser/docker_test_analysis \
+dockerdkd/microbiomehelper:latest bash`
 
 Inside the container, change ownership
 
