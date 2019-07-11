@@ -25,6 +25,7 @@ ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage fol
 ```
 ### REstart the docker service
 `sudo systemctl daemon-reload`
+
 `sudo systemctl restart docker`
 
 ### Check the change in directory by doing the following: It should now point to "/path/to/new/docker_storage folder"  
@@ -61,7 +62,9 @@ ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage fol
 
 ### Setup the humann2 databases
 `humann2_databases --available`
+
 `humann2_databases --download chocophlan full /home/microbiomeuser/databases`
+
 `humann2_databases --download uniref uniref90_diamond /home/microbiomeuser/databases`
 
 ### Fix Metaphlan database errors
