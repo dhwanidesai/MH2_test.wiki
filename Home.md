@@ -5,7 +5,7 @@
 ### Pull Image from DockerHUb
 `docker pull dockerdkd/microbiomehelper:latest`
 
-### Run the Microbiome Helper Docker image
+### Run a container from the Microbiome Helper Docker image
 `docker run -it microbiomehelper:latest`
 
 ## === Tip to change the docker installation directory (where it stores the generated image) from the default / ===
