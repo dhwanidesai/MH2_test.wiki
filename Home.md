@@ -43,7 +43,7 @@ ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage fol
 `docker info|grep -P "Docker Root Dir"`
 
 
-## Tip to run docker without sudo everytime
+##  === Tip to run docker without sudo everytime ===
 ### Add a user group docker
 `sudo groupadd docker`
 ### Add the current user to this group
@@ -68,4 +68,5 @@ ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage fol
 
 ### Now restart the container without root (with the --user microbiomeuser) to start running the workflow commands
 `docker exec --user microbiomeuser -it 2fba20b97125 bash`
+
 
