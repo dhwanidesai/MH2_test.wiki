@@ -1,6 +1,11 @@
 # Welcome to the MH2_test wiki!
 
 ## Running Microbiome Helper from Docker Image
+The Microbiome Helper Docker image is based on Ubuntu and contains all the scripts, external programs and some databases used in the workflow described in the Metagenomics SOP v2 section at [https://github.com/dhwanidesai/MH2_test/wiki](https://github.com/dhwanidesai/MH2_test/wiki)
+
+We have created a new user in the image called "microbiomeuser" who has permissions to run the scripts in the container. When a container of this image is run, it by default points to a location "/home/microbiomeuser". This will be the "home" location (indicated by ~).
+
+The user ID for this user is 998. So if you already have a user with ID 998 on your system, when you copy result files out from the container, it will have ownership of that user. Otherwise, it will just be owned by 998. In either case, you should change the ownership back to your own username by using the `chown` and `chgrp` commands.  
 
 ### Pull Image from DockerHUb
 `docker pull dockerdkd/microbiomehelper:latest`
@@ -40,23 +45,32 @@ ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage fol
 ### Change to the new group; You can also logout and login again
 `newgrp docker`
 
-## Copy data files into the Microbiome Helper container
-
+## Copy sequence data files into the Microbiome Helper container
+This can be done in 2 ways:
+### 1) Use docker cp
 ### Run the Microbiome Helper Docker image
 `docker run -it microbiomehelper:latest`
 
 ### Get the container ID of the container that was run when you ran the image in the above command
 `docker container ls -a`
 
-### Copy the file in 
+### Copy the sequence files into the container 
 `docker cp ~/Downloads/mgs_tutorial_Oct2017.zip 2fba20b97125:/home/microbiomeuser`
 ### Restart the container and re-run the container as root; You need to do this once to change the permissions of the files copied into the container
 `docker restart 2fba20b97125`
 
 `docker exec --user root -it 2fba20b97125 bash`
 
+Once in the container, change the ownership of the copied folder
+`chown -R microbiomeuser <folder name>`
+
+`chgrp -R microbiomeuser <folder name>`
+
 ### Now restart the container without root (with the --user microbiomeuser) to start running the workflow commands
 `docker exec --user microbiomeuser -it 2fba20b97125 bash`
+
+### 2) Mounting a directory with sequence data in the container
+
 
 ## Pre-processing preparations
 
