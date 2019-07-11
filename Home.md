@@ -55,11 +55,11 @@ This can be done in 2 ways:
 `docker container ls -a`
 
 ### Copy the sequence files into the container 
-`docker cp ~/Downloads/mgs_tutorial_Oct2017.zip 2fba20b97125:/home/microbiomeuser`
+`docker cp ~/Downloads/mgs_tutorial_Oct2017.zip <container ID>:/home/microbiomeuser`
 ### Restart the container and re-run the container as root; You need to do this once to change the permissions of the files copied into the container
-`docker restart 2fba20b97125`
+`docker restart <container ID>`
 
-`docker exec --user root -it 2fba20b97125 bash`
+`docker exec --user root -it <container ID> bash`
 
 Once in the container, change the ownership of the copied folder
 `chown -R microbiomeuser <folder name>`
@@ -67,7 +67,9 @@ Once in the container, change the ownership of the copied folder
 `chgrp -R microbiomeuser <folder name>`
 
 ### Now restart the container without root (with the --user microbiomeuser) to start running the workflow commands
-`docker exec --user microbiomeuser -it 2fba20b97125 bash`
+`docker exec --user microbiomeuser -it <container ID> bash`
+
+Replace <container ID> with your container IDs in the above commands, e.g 29e00503e530
 
 ### 2) Mounting a directory with sequence data in the container
 You can run a docker image with the mount (-v) option to mount a directory from your hard drive in the container. Again, you need to first mount the directory in the container as root, change the ownership of the mounted directory to "microbiomeuser" as in the previous case and then re-run the container with the "--user microbiomeuser" option.
@@ -82,6 +84,7 @@ Inside the container, change ownership
 `chgrp -R microbiomeuser <folder name>`
 
 Exit the container
+
 `exit`
 
 Get a list of container IDs so that you know which one to restart
