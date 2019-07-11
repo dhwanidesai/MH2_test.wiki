@@ -81,9 +81,13 @@ To fix this (modified from [https://groups.google.com/forum/#!topic/metaphlan-us
 (PLease make sure you are in the Docker container)
 
 `cd ~/metaphlan2/metaphlan_databases`
+
 `wget https://bitbucket.org/biobakery/metaphlan2/downloads/mpa_v20_m200.tar`
+
 `tar -xvf mpa_v20_m200.tar`
+
 `bzip2 -dk mpa_v20_m200.fna.bz2`
+
 `bowtie2-build --threads 4 mpa_v20_m200.fna mpa_v20_m200`
 
 You are now ready to run the Microbiome Helper workflow commands in the Docker container
