@@ -62,9 +62,14 @@ This can be done in 2 ways:
 `docker exec --user root -it <container ID> bash`
 
 Once in the container, change the ownership of the copied folder
+
 `chown -R microbiomeuser <folder name>`
 
 `chgrp -R microbiomeuser <folder name>`
+
+Exit the container
+
+`exit`
 
 ### Now restart the container without root (with the --user microbiomeuser) to start running the workflow commands
 `docker exec --user microbiomeuser -it <container ID> bash`
