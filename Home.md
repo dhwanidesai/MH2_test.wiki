@@ -69,4 +69,30 @@ ExecStart=/usr/bin/dockerd -H fd:// --data-root="/path/to/new/docker_storage fol
 ### Now restart the container without root (with the --user microbiomeuser) to start running the workflow commands
 `docker exec --user microbiomeuser -it 2fba20b97125 bash`
 
+## Pre-processing preparations
 
+### Setup the humann2 databases
+`humann2_databases --available`
+`humann2_databases --download chocophlan full /home/microbiomeuser/databases`
+`humann2_databases --download uniref uniref90_diamond /home/microbiomeuser/databases`
+
+### Fix Metaphlan database errors
+Sometimes you might get an error as follows:
+```
+Error message returned from metaphlan2.py :
+
+Downloading MetaPhlAn2 database
+Please note due to the size this might take a few minutes
+```
+This might be due to incorrect indexing of the Metaphlan2 mpa database by bowtie2
+
+To fix this (modified from [https://groups.google.com/forum/#!topic/metaphlan-users/7TfY_h-SELQ](https://groups.google.com/forum/#!topic/metaphlan-users/7TfY_h-SELQ) ):
+(PLease make sure you are in the Docker container)
+
+`cd ~/metaphlan2/metaphlan_databases`
+`wget https://bitbucket.org/biobakery/metaphlan2/downloads/mpa_v20_m200.tar`
+`tar -xvf mpa_v20_m200.tar`
+`bzip2 -dk mpa_v20_m200.fna.bz2`
+`bowtie2-build --threads 4 mpa_v20_m200.fna mpa_v20_m200`
+
+You are now ready to run the Microbiome Helper workflow commands in the Docker container
