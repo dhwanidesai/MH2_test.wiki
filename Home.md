@@ -20,7 +20,7 @@
 ### Run the Microbiome Helper Docker image
 `docker run -it microbiomehelper:latest`
 
-## Tip to change the docker installation directory (where it stores the generated image) from the default /
+## === Tip to change the docker installation directory (where it stores the generated image) from the default / ===
 We will use systemd from Ubuntu to control Docker behaviour
 
 ### Create a docker.service.d folder in /etc/systemd                
