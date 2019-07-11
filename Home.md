@@ -11,7 +11,7 @@ The user ID for this user is 998. So if you already have a user with ID 998 on y
 `docker pull dockerdkd/microbiomehelper:latest`
 
 ### Run a container from the Microbiome Helper Docker image
-`docker run -it microbiomehelper:latest`
+`docker run -it dockerdkd/microbiomehelper:latest`
 
 ## === Tip to change the docker installation directory (where it stores the generated image) from the default / ===
 We will use systemd from Ubuntu to control Docker behaviour
