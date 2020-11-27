@@ -60,5 +60,8 @@ kneaddata_read_count_table --input kneaddata_out --output kneaddata_read_counts.
 If you did not stitch your paired-end reads together with ```pear```, then you can concatenate the forward and reverse FASTQs together now. Note this is done after quality filtering so that both reads in a pair are either discarded or retained. It's important to only specify the "paired" FASTQs outputted by ```kneaddata``` in the below command.
 
 ```
-concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq 
+concat_paired_end.pl -p 4 --no_R_match -o cat_reads kneaddata_out/*_paired_*.fastq
 ```
+
+## 3. Run taxonomic identification program - Kraken2
+
